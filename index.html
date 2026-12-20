@@ -19,6 +19,7 @@
       height: 100%;
       background-color: rgba(0,0,0,0.8);
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       opacity: 0;
@@ -33,8 +34,21 @@
 
     .modal-content {
       max-width: 90%;
-      max-height: 90vh;
+      max-height: 75vh;
       cursor: pointer;
+    }
+
+    .modal-caption {
+      max-width: 720px;
+      margin: 20px 20px 0;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .publications .tldr {
+      display: none;
     }
 
     .publication-image {
@@ -89,10 +103,14 @@ function toggle_vis(id) {
     e.style.display = 'none';
 }
 
-function openModal(imgSrc) {
+function openModal(img) {
     const modal = document.getElementById('imageModal');
     const modalImg = document.getElementById('modalImage');
-    modalImg.src = imgSrc;
+    const caption = document.getElementById('modalCaption');
+    const tldr = img.closest('tr').querySelector('.tldr');
+    modalImg.src = img.src;
+    caption.textContent = tldr ? tldr.textContent.trim() : '';
+    caption.style.display = tldr ? '' : 'none';
     modal.classList.add('show');
     document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
 }
@@ -116,6 +134,7 @@ document.addEventListener('keydown', function(event) {
     <!-- Modal for enlarged images -->
     <div id="imageModal" class="modal" onclick="closeModal()">
       <img id="modalImage" class="modal-content">
+      <p id="modalCaption" class="modal-caption"></p>
     </div>
 
     <tr style="padding:0px">
@@ -182,7 +201,7 @@ document.addEventListener('keydown', function(event) {
               <table class="publications" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/rsm_fig_method.png" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/rsm_fig_method.png" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="">
@@ -210,13 +229,12 @@ document.addEventListener('keydown', function(event) {
                     <a href="">code</a> /
                     <a href="">project page</a> /
                     <a href="">thread</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We introduce a recipe for stable learning and planning with successor models (a class of world models) by training on short-horizon future state distributions and recursively composing them at test time for long-horizon value estimation.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We introduce a recipe for stable learning and planning with successor models (a class of world models) by training on short-horizon future state distributions and recursively composing them at test time for long-horizon value estimation.</span></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/telawm_clip.webp" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/telawm_clip.webp" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="https://arxiv.org/abs/2612.20272">
@@ -237,13 +255,12 @@ document.addEventListener('keydown', function(event) {
                     <a href="https://arxiv.org/abs/2612.20272">paper</a> /
                     <a href="https://github.com/DanHrmti/TeLAWM">code</a> /
                     <a href="https://x.com/DanHrmti/status/2132850356870865200">thread</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We propose a temporally-extended latent action model that jointly learns a multi-step action abstraction, a world model conditioned on these actions, and a prior policy, and demonstrate its utility in a hierarchical GCRL framework.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We propose a temporally-extended latent action model that jointly learns a multi-step action abstraction, a world model conditioned on these actions, and a prior policy, and demonstrate its utility in a hierarchical GCRL framework.</span></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/hecrl_clip.gif" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/hecrl_clip.gif" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="https://arxiv.org/abs/2602.02722">
@@ -268,13 +285,12 @@ document.addEventListener('keydown', function(event) {
                     <a href="https://sites.google.com/view/hecrl">project page</a> /
                     <a href="https://x.com/DanHrmti/status/2019022858551251336">thread</a> /
                     <a href="https://www.youtube.com/live/GO-ct_v0n7s?si=SwluyZcuKKVl-KsX&t=9073">talk</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We present a hierarchical entity-centric framework for offline goal-conditioned RL that produces entity-factored diffusion-generated subgoals for an RL agent, yielding consistent performance gains on long-horizon, image-based, sparse-reward tasks.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We present a hierarchical entity-centric framework for offline goal-conditioned RL that produces entity-factored diffusion-generated subgoals for an RL agent, yielding consistent performance gains on long-horizon, image-based, sparse-reward tasks.</span></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/lpwm_clip.gif" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/lpwm_clip.gif" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="https://arxiv.org/abs/2603.04553">
@@ -299,13 +315,12 @@ document.addEventListener('keydown', function(event) {
                     <a href="https://openreview.net/forum?id=lTaPtGiUUc">paper</a> /
                     <a href="https://github.com/taldatech/lpwm">code</a> /
                     <a href="https://taldatech.github.io/lpwm-web/">project page</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We present a self-supervised object-centric world model that learns keypoints and masks directly from videos, supports multi-modal conditioning, scaled to real-world multi-object datasets.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We present a self-supervised object-centric world model that learns keypoints and masks directly from videos, supports multi-modal conditioning, scaled to real-world multi-object datasets.</span></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/ecdiffuser_clip.gif" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/ecdiffuser_clip.gif" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="https://arxiv.org/abs/2412.18907">
@@ -325,13 +340,12 @@ document.addEventListener('keydown', function(event) {
                     <a href="https://openreview.net/forum?id=o3pJU5QCtv">paper</a> /
                     <a href="https://github.com/carl-qi/EC-Diffuser">code</a> /
                     <a href="https://sites.google.com/view/ec-diffuser/">project page</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We present a diffusion-based goal-conditioned behavioral cloning method that operates on object-centric representations, enabling zero-shot generalization to novel compositions of objects.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We present a diffusion-based goal-conditioned behavioral cloning method that operates on object-centric representations, enabling zero-shot generalization to novel compositions of objects.</span></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:20px 0 20px 20px;width:25%;vertical-align:middle">
-                    <img src="files/publications/ecrl_clip.gif" width="180" class="publication-image" onclick="openModal(this.src)">
+                    <img src="files/publications/ecrl_clip.gif" width="180" class="publication-image" onclick="openModal(this)">
                   </td>
                   <td style="padding:20px;width:75%;vertical-align:middle">
                     <a href="https://arxiv.org/abs/2404.01220">
@@ -352,8 +366,7 @@ document.addEventListener('keydown', function(event) {
                     <a href="https://github.com/DanHrmti/ECRL">code</a> /
                     <a href="https://sites.google.com/view/entity-centric-rl/">project page</a> /
                     <a href="https://youtu.be/1YJCWyLcGHk?t=1">talk</a>
-                    <p></p>
-                    <p><span style="color:gray">TL;DR: We introduce a structured visual goal-conditioned RL framework for multi-object manipulation, demonstrating agents that generalize from 3 to over 10 objects.</span></p>
+                    <p class="tldr"><span style="color:gray">TL;DR: We introduce a structured visual goal-conditioned RL framework for multi-object manipulation, demonstrating agents that generalize from 3 to over 10 objects.</span></p>
                   </td>
                 </tr>
               </table>
