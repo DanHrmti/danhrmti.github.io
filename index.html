@@ -52,6 +52,10 @@
       margin: 1.5rem 0;
       background: linear-gradient(to right, transparent, rgba(0,0,0,0.4), transparent);
     }
+
+    .publications td {
+      line-height: 1.5;
+    }
   </style>
 </head>
 
@@ -164,7 +168,7 @@ document.addEventListener('keydown', function(event) {
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr><td>
               <heading>Selected Publications</heading>
-              <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+              <table class="publications" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
                 <tr>
                   <td style="padding:20px;width:25%;vertical-align:middle">
                     <img src="files/publications/rsm_fig_method.png" width="160" class="publication-image" onclick="openModal(this.src)">
@@ -183,7 +187,7 @@ document.addEventListener('keydown', function(event) {
                     Abhishek Gupta,
                     Pulkit Agrawal,
                     Zhang-Wei Hong&emsp;
-                    <strong>*Equal contribution, random order</strong>
+                    <span style="color:gray;font-size:12px"><b>*</b>Equal contribution, random order</span>
                     <br>
                     <em>The Fifteenth International Conference on Learning Representations (ICLR 2027)</em>
                     <br>
